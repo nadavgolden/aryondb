@@ -11,3 +11,13 @@ VALUES
     ('amazon'),
     ('google');
 
+CREATE TABLE nodes (
+    id        BIGINT PRIMARY KEY,
+    type      TEXT   NOT NULL,
+    parent_id BIGINT REFERENCES nodes(id)
+                  DEFERRABLE INITIALLY DEFERRED,
+    position  INT    NOT NULL DEFAULT 0
+);
+
+CREATE INDEX idx_nodes_parent_id ON nodes(parent_id);
+
